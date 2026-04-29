@@ -3,7 +3,8 @@ from sqlalchemy.orm import sessionmaker
 from models import WeatherData, PrecipInfo
 from datetime import datetime
 
-engine = create_engine('postgresql+psycopg2://postgres:13032006@localhost/weather_db')
+#engine = create_engine('postgresql+psycopg2://postgres:13032006@localhost/weather_db')
+engine = create_engine('mysql+mysqlconnector://root:13032006@localhost/weather_db')
 Session = sessionmaker(bind=engine)
 session = Session()
 
