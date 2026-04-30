@@ -11,7 +11,6 @@ from alembic import op
 import sqlalchemy as sa
 
 
-# revision identifiers, used by Alembic.
 revision: str = '82470dcd9a12'
 down_revision: Union[str, Sequence[str], None] = '39570185abbb'
 branch_labels: Union[str, Sequence[str], None] = None
@@ -19,7 +18,6 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade():
-    # 1. Створюємо нову таблицю
     op.create_table('precip_info',
         sa.Column('id', sa.Integer(), nullable=False),
         sa.Column('weather_id', sa.Integer(), nullable=True),
@@ -32,8 +30,6 @@ def upgrade():
         sa.PrimaryKeyConstraint('id')
     )
     
-    # 2. ПЕРЕНОСИМО ДАНІ та РОЗРАХОВУЄМО ФОРМУЛУ на льоту
-    # Формула: якщо опадів 0, видимість > 2 км, а хмарність < 90% - виходити можна
     op.execute("""
         INSERT INTO precip_info (weather_id, precip_mm, humidity, visibility, cloud, should_go_outside)
         SELECT id, precip_mm, humidity, visibility, cloud, 
@@ -41,7 +37,6 @@ def upgrade():
         FROM weather_data;
     """)
 
-    # 3. Видаляємо колонки з головної таблиці
     op.drop_column('weather_data', 'precip_mm')
     op.drop_column('weather_data', 'humidity')
     op.drop_column('weather_data', 'visibility')

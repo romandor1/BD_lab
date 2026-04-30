@@ -19,7 +19,7 @@ for _, row in df.iterrows():
         sunrise=pd.to_datetime(row['sunrise']).time(),
         precip_mm=float(row['precip_mm']),
         humidity=int(row['humidity']),
-        visibility=float(row['visibility_km']), # Використовуємо видимість в кілометрах з датасету
+        visibility=float(row['visibility_km']), 
         cloud=int(row['cloud'])
     )
     session.add(weather)
